@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tajiri Caffe - Premium Coffee Experience</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6f4e37;
+            --secondary-color: #c0a080;
+            --accent-color: #e09e50;
+            --light-color: #f8f5f0;
+            --dark-color: #3c2a1e;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            background-color: var(--light-color);
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            color: var(--dark-color);
+        }
+        
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.8rem;
+        }
+        
+        .nav-link {
+            color: var(--dark-color);
+            font-weight: 500;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0;
+            margin-bottom: 60px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--dark-color);
+            border-color: var(--dark-color);
+        }
+        
+        .btn-outline-primary {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 40px;
+            padding-bottom: 15px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+        
+        .menu-item {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            margin-bottom: 30px;
+            height: 100%;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .menu-img {
+            height: 200px;
+            object-fit: cover;
+            width: 100%;
+        }
+        
+        .menu-content {
+            padding: 20px;
+        }
+        
+        .price {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .about-section {
+            background-color: white;
+            padding: 80px 0;
+        }
+        
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .contact-info {
+            margin-bottom: 20px;
+        }
+        
+        .contact-icon {
+            color: var(--primary-color);
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .opening-hours {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .hours-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .hours-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .hours-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .social-icon {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            color: white;
+            text-align: center;
+            line-height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: background 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background: var(--dark-color);
+            color: white;
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-title {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">Tajiri Caffe</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#menu">Menu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#testimonials">Testimonials</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container text-center">
+            <h1 class="display-3 fw-bold mb-4">Welcome to Tajiri Caffe</h1>
+            <p class="lead mb-4">Where every cup tells a story</p>
+            <a href="#menu" class="btn btn-primary btn-lg me-2">View Menu</a>
+            <a href="#contact" class="btn btn-outline-light btn-lg">Visit Us</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h2 class="section-title">Our Story</h2>
+                    <p class="lead">Tajiri Caffe began as a dream to create a community space where people could enjoy exceptional coffee and meaningful connections.</p>
+                    <p>Founded in 2015 by [owner], our cafe has become a beloved neighborhood spot known for its carefully sourced beans, artisan pastries, and warm atmosphere. We work directly with coffee farmers who practice sustainable farming, ensuring both quality and ethical standards.</p>
+                    <p>Every cup we serve is crafted with precision and care, because we believe that great coffee should be an experience, not just a caffeine fix.</p>
+                </div>
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="Coffee preparation at Tajiri Caffe" class="img-fluid rounded shadow">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu-section py-5">
+        <div class="container">
+            <h2 class="text-center section-title mx-auto" style="max-width: 200px;">Our Menu</h2>
+            <p class="text-center mb-5">Discover our selection of handcrafted beverages and homemade treats</p>
+            
+            <ul class="nav nav-pills justify-content-center mb-5" id="menuTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="coffee-tab" data-bs-toggle="pill" data-bs-target="#coffee" type="button" role="tab">Coffee</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="tea-tab" data-bs-toggle="pill" data-bs-target="#tea" type="button" role="tab">Tea</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="pastries-tab" data-bs-toggle="pill" data-bs-target="#pastries" type="button" role="tab">Pastries</button>
+                </li>
+            </ul>
+            
+            <div class="tab-content" id="menuTabsContent">
+                <!-- Coffee Menu -->
+                <div class="tab-pane fade show active" id="coffee" role="tabpanel">
+                    <div class="row">
+                        <div class="col-md-6 col-lg-4">
+                            <div class="menu-item">
+                                <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="Espresso" class="menu-img">
+                                <div class="menu-content">
+                                    <h4>Espresso</h4>
+                                    <p>Strong and bold, our signature espresso shot</p>
+                                    <p class="price">R 25.00</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="menu-item">
+                                <img src="https://images.unsplash.com/photo-1561047029-3000c68339ca?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="Cappuccino" class="menu-img">
+                                <div class="menu-content">
+                                    <h4>Cappuccino</h4>
+                                    <p>Perfect balance of espresso, steamed milk, and foam</p>
+                                    <p class="price">R 35.00</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="menu-item">
+                                <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="Latte" class="menu-img">
+                                <div class="menu-content">
+                                    <h4>Latte</h4>
+                                    <p>Smooth espresso with steamed milk and light foam</p>
+                                    <p class="price">R 38.00</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="menu-item">
+                                <img src="https://thafd.bing.com/th/id/OIP.sdShgTtRmRdItbLlhgE3MQHaE7?w=270&h=180&c=7&r=0&o=7&pid=1.7&rm=3" alt="Americano" class="menu-img">
+                                <div class="menu-content">
+                                    <h4>Americano</h4>
+                                    <p>Espresso shots topped with hot water</p>
+                                    <p class="price">R 30.00</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="menu-item">
+                                <img src="https://thafd.bing.com/th/id/OIP.NIGztMbdYyH2mmXHUiw6QgHaE8?w=294&h=196&c=7&r=0&o=7&pid=1.7&rm=3" alt="Mocha" class="menu-img">
+                                <div class="menu-content">
+                                    <h4>Mocha</h4>
+                                    <p>Espresso with chocolate and steamed milk</p>
+                                    <p class="price">R 42.00</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="menu-item">
+                                <img src="https://images.unsplash.com/photo-1599599810769-bcde5a160d32?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="Flat White" class="menu-img">
+                                <div class="menu-content">
+                                    <h4>Flat White</h4>
+                                    <p>Espresso with microfoam for a velvety texture</p>
+                                    <p class="price">R 40.00</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tea Menu -->
+                <div class="tab-pane fade" id="tea" role="tabpanel">
+                    <div class="row">
+                        <div class="col-md-6 col-lg-4">
+                            <div class="menu-item">
+                                <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="English Breakfast" class="menu-img">
+                                <div class="menu-content">
+                                    <h4>English Breakfast</h4>
+                                    <p>Classic robust black tea blend</p>
+                                    <p class="price">R 28.00</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="menu-item">
+                                <img src="data:image/webp;base64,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" alt="Earl Grey" class="menu-img">
+                                <div class="menu-content">
+                                    <h4>Earl Grey</h4>
+                                    <p>Black tea scented with bergamot oil</p>
+                                    <p class="price">R 30.00</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="menu-item">
+                                <img src="https://thafd.bing.com/th/id/OIP.5YYc4wohGbwzS_BcdHZRRQHaFf?w=247&h=183&c=7&r=0&o=7&pid=1.7&rm=3" alt="Chamomile" class="menu-img">
+                                <div class="menu-content">
+                                    <h4>Chamomile</h4>
+                                    <p>Soothing herbal infusion</p>
+                                    <p class="price">R 32.00</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pastries Menu -->
+                <div class="tab-pane fade" id="pastries" role="tabpanel">
+                    <div class="row">
+                        <div class="col-md-6 col-lg-4">
+                            <div class="menu-item">
+                                <img src="https://thafd.bing.com/th/id/OIP.u7XIF1UZ8S-OZmigSW2QzwAAAA?w=191&h=191&c=7&r=0&o=7&pid=1.7&rm=3" alt="Croissant" class="menu-img">
+                                <div class="menu-content">
+                                    <h4>Butter Croissant</h4>
+                                    <p>Flaky, buttery pastry baked fresh daily</p>
+                                    <p class="price">R 25.00</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="menu-item">
+                                <img src="data:image/webp;base64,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" alt="Chocolate Muffin" class="menu-img">
+                                <div class="menu-content">
+                                    <h4>Chocolate Muffin</h4>
+                                    <p>Rich chocolate muffin with chocolate chips</p>
+                                    <p class="price">R 28.00</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="menu-item">
+                                <img src="https://images.unsplash.com/photo-1623334044303-241021148842?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="Cinnamon Roll" class="menu-img">
+                                <div class="menu-content">
+                                    <h4>Cinnamon Roll</h4>
+                                    <p>Sweet, spiced pastry with cream cheese icing</p>
+                                    <p class="price">R 35.00</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials-section py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center section-title mx-auto" style="max-width: 300px;">What Our Customers Say</h2>
+            <p class="text-center mb-5">Don't just take our word for it - hear from our satisfied customers</p>
+            
+            <div class="row">
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">
+                            <p>"The best coffee in town! Tajiri Caffe has become my daily stop for my caffeine fix. The baristas are friendly and always remember my order."</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <p>- Sarah M.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">
+                            <p>"I love the atmosphere at Tajiri Caffe. It's the perfect place to work or catch up with friends. The pastries are always fresh and delicious."</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <p>- James K.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">
+                            <p>"As a coffee connoisseur, I'm impressed with the quality of beans and precision in preparation. Tajiri Caffe attention to detail really shows in every cup."</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <p>- David L.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section py-5">
+        <div class="container">
+            <h2 class="text-center section-title mx-auto" style="max-width: 200px;">Visit Us</h2>
+            <p class="text-center mb-5">We'd love to hear from you and welcome you to Tajiri Caffe</p>
+            
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="map-container mb-5">
+                        <div class="ratio ratio-16x9">
+                            <!-- Replace with actual Google Maps embed code -->
+                            <div style="background-color: #eee; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
+                                <div style="position: relative;"><iframe width="600" height="450" style="border:0" loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=220%20Madiba%20St%2C%20Pretoria%20Central%2C%20Pretoria%2C%200001&output=embed"></iframe><a href="https://embeddablemap.com" rel="noopener" target="_blank" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;">embeddable map</a></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="contact-info">
+                        <h4 class="mb-4">Contact Information</h4>
+                        <p><i class="fas fa-map-marker-alt contact-icon"></i> 220 Madiba St, Pretoria Central, Pretoria, 0001</p>
+                        <p><i class="fas fa-phone contact-icon"></i> +2767 765 4824</p>
+                        <p><i class="fas fa-envelope contact-icon"></i> info@tajiricafe.co.za</p>
+                        
+                        <div class="opening-hours mt-5">
+                            <h4 class="mb-4">Opening Hours</h4>
+                            <ul class="hours-list">
+                                <li><strong>Monday - Friday:</strong> 7:00 AM - 7:00 PM</li>
+                                <li><strong>Saturday:</strong> 8:00 AM - 6:00 PM</li>
+                                <li><strong>Sunday:</strong> 8:00 AM - 4:00 PM</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="social-links mt-4">
+                            <h4 class="mb-4">Follow Us</h4>
+                            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h3 class="footer-title">Tajiri Caffe</h3>
+                    <p>Where every cup tells a story. Serving premium coffee and creating community connections since 2015.</p>
+                </div>
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h3 class="footer-title">Newsletter</h3>
+                    <p>Subscribe to our newsletter for updates and special offers.</p>
+                    <form>
+                        <div class="input-group mb-3">
+                            <input type="email" class="form-control" placeholder="Your email" aria-label="Your email">
+                            <button class="btn btn-primary" type="button">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="text-center copyright">
+                <p>&copy; 2025 Tajiri Caffe. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Simple JavaScript to highlight active nav link when scrolling
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            window.addEventListener('scroll', function() {
+                let current = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (pageYOffset >= (sectionTop - sectionHeight / 3)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
